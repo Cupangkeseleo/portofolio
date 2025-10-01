@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Richard Bryan</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Variabel Warna & Font --- */
+        :root {
+            --warna-latar: #F8F9FA;
+            --warna-teks: #212529;
+            --warna-aksen: #007BFF;
+            --warna-abu: #6C757D;
+            --font-judul: 'Poppins', sans-serif;
+            --font-isi: 'Lato', sans-serif;
+        }
+
+        /* --- Global Reset & Pengaturan Dasar --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-isi);
+            background-color: var(--warna-latar);
+            color: var(--warna-teks);
+            line-height: 1.6;
+        }
+
+        /* --- Elemen Umum --- */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            scroll-margin-top: 2rem;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-judul);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        /* Garis bawah untuk judul bagian */
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--warna-aksen);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--warna-aksen);
+        }
+
+        /* --- Header & Navigasi --- */
+        .header {
+            background-color: #FFFFFF;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-judul);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--warna-teks);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--warna-teks);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--warna-aksen);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+        }
+
+        #hero .prof {
+            font-size: 1.5rem;
+            font-family: var(--font-judul);
+            color: var(--warna-aksen);
+            margin-bottom: 1rem;
+        }
+
+        #hero .tagline {
+            font-size: 1.1rem;
+            color: var(--warna-abu);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icons a {
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            color: var(--warna-teks);
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--warna-aksen);
+        }
+
+        /* --- Bagian Tentang --- */
+        #about p {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- Bagian skills --- */
+        .skills-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        
+        .column-skills {
+            width: 32%;
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .column-skills h3 {
+            color: var(--warna-aksen);
+        }
+
+        .column-skills ul {
+            list-style: none;
+        }
+        
+        .column-skills li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .column-skills li i {
+            margin-right: 0.5rem;
+            color: var(--warna-aksen);
+        }
+
+        /* --- Bagian Portofolio --- */
+        .portofolio-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .card-project {
+            background: #FFFFFF;
+            width: calc(50% - 1rem);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card-project:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-project img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .info-project {
+            padding: 1.5rem;
+        }
+        
+        .info-project h3 {
+            font-size: 1.3rem;
+        }
+
+        .info-project .teknologi {
+            font-size: 0.9rem;
+            color: var(--warna-abu);
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--warna-aksen);
+            color: #FFFFFF;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        /* --- Bagian Kontak --- */
+        #contact .container {
+            text-align: center;
+        }
+        
+        #contact p {
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+        }
+        
+        #contact .email {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            background: #E9ECEF;
+            font-size: 0.9rem;
+        }
+        
+        /* --- Tombol Back to Top --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--warna-aksen);
+            color: #FFFFFF;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* --- Desain Responsif --- */
+        @media(max-width: 768px) {
+            h2 { font-size: 2rem; }
+            #hero h1 { font-size: 2.8rem; }
+            
+            .nav-links { display: none; } /* Sederhanakan navigasi untuk mobile, bisa dikembangkan dengan menu hamburger */
+            
+            .skills-grid, .portofolio-grid {
+                flex-direction: column;
+            }
+            
+            .column-skills, .card-project {
+                width: 100%;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#hero" class="logo">
+                <img src="bullLogo.png" alt="Logo" style="height:50px;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Profile</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portofolio">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Richard Bryan Antonius</h1>
+            <p class="prof">Artificial Intelligence Engineer</p>
+            <p class="tagline">Architecting the Future of Intelligence.</p>
+            <div class="social-icons">
+                <a href="https://mail.google.com/mail/?view=cm&to=richardbryan717@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/richard-bryan-9710b0388/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Cupangkeseleo" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>Profile</h2>
+                <p>
+                    A hands-on AI Engineer with expertise in the complete model development lifecycle. I am proficient in using Python to perform data preprocessing, feature engineering, and training robust machine learning models. My core capabilities include implementing algorithms with libraries like scikit-learn and PyTorch, evaluating model performance, and fine-tuning them to solve specific business problems efficiently.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="column-skills">
+                        <h3>Programming & Data Science</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Python & SQL</li>
+                            <li><i class="fas fa-check"></i> Pandas & Scikit-learn</li>
+                            <li><i class="fas fa-check"></i> Data Preprocessing & Cleaning</li>
+                            <li><i class="fas fa-check"></i> Feature Engineering</li>
+                        </ul>
+                    </div>
+                    <div class="column-skills">
+                        <h3>Machine Learning & Deep Learning</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> TensorFlow & PyTorch</li>
+                            <li><i class="fas fa-check"></i> Hugging Face Transformers</li>
+                            <li><i class="fas fa-check"></i> Model Development & Tuning</li>
+                            <li><i class="fas fa-check"></i> Deep Learning Architectures (CNNs, etc.)</li>
+                        </ul>
+                    </div>
+                    <div class="column-skills">
+                        <h3>Software & Tools</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Python</li>
+                            <li><i class="fas fa-check"></i> Visual Studio Code</li>
+                            <li><i class="fas fa-check"></i> Jupyter Notebooks</li>
+                            <li><i class="fas fa-check"></i> SQL Databases</li>
+                            <li><i class="fas fa-check"></i> Git & GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portofolio">
+            <div class="container">
+                <h2>Projects</h2>
+                <div class="portofolio-grid">
+                    <div class="card-project">
+                        <!-- <img src="https://via.placeholder.com/600x400.png?text=Proyek+Satu" alt="Gambar Proyek 1"> -->
+                        <div class="info-project">
+                            <h3>Sentiment Analysis of Steam Reviews</h3>
+                            <p class="teknologi">Jupyter Notebook, Naive Bayes, LSTM, Random Forest, SVM</p>
+                            <p>Sentiment analysis of game reviews on the steam platform using naive bayes, long-short term memory, random forest, & support vector machine models.</p>
+                            <a href="https://github.com/Cupangkeseleo/rmsem4/tree/main" class="btn">Source Code</a>
+                        </div>
+                    </div>
+                    <div class="card-project">
+                        <!-- <img src="https://via.placeholder.com/600x400.png?text=Proyek+Dua" alt="Gambar Proyek 2"> -->
+                        <div class="info-project">
+                            <h3>Delicious Cart</h3>
+                            <p class="teknologi">HTML, JavaScript, SQL</p>
+                            <p>A web based application that utilizes HTML, JavaScript, & SQL to deliver a food recipe database while also having built in ingredient ordering services.</p>
+                            <a href="#" class="btn">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>Have a project to run through or want to discuss potential collaboration? Feel free to reach out through my email or through my social profiles.</p>
+                <!-- <a href="https://mail.google.com/mail/?view=cm&to=richardbryan717@gmail.com" class="email">richardbryan717@gmail.com</a> -->
+                <div class="social-icons">
+                    <a href="https://mail.google.com/mail/?view=cm&to=richardbryan717@gmail.com"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/in/richard-bryan-9710b0388/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Cupangkeseleo" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Richard Bryan Antonius. All rights reserved.</p>
+    </footer>
+
+    <a href="#hero" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+</body>
+</html>
